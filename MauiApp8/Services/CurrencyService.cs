@@ -12,7 +12,13 @@ namespace MauiApp8.Services
             {
                 _client = client;
             }
-
+/*******************************************************
+nazwa funkcji:      GetRateAsync
+opis funkcji:       Pobiera aktualny kurs średni wybranej waluty z API NBP.
+parametry:          code - kod waluty (np. "USD", "EUR") jako string.
+zwracany typ i opis: Task<double> - wartość kursu średniego lub 0 w razie błędu.
+autor:              <
+*******************************************************/
             public async Task<double> GetRateAsync(string code)
             {
                 try
@@ -27,7 +33,13 @@ namespace MauiApp8.Services
                     return 0;
                 }
             }
-
+/*******************************************************
+nazwa funkcji:      GetMultipleRatesAsync
+opis funkcji:       Pobiera kursy dla wielu walut jednocześnie i zbiera je w słowniku.
+parametry:          codes - lista kodów walut (List<string>).
+zwracany typ i opis: Task<Dictionary<string, double>> - słownik, gdzie kluczem jest kod, a wartością kurs.
+autor:              
+*******************************************************/
             public async Task<Dictionary<string, double>> GetMultipleRatesAsync(List<string> codes)
             {
                 var results = new Dictionary<string, double>();
